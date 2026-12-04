@@ -17,7 +17,7 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) {
       var coins = d && d.coins; if (!coins) throw new Error("shape");
-      var t = el("table"); t.className = "kv";
+      var t = el("table");
       var cap = el("caption", "Meter reading, built " + (d.built_at_ist || "at an unknown time") + ". " + (d.label || ""));
       t.appendChild(cap);
       var hr = el("tr");
@@ -35,7 +35,8 @@
       });
       if (!n) throw new Error("no coins");
       t.appendChild(tb);
-      out.textContent = ""; out.appendChild(t);
+      var w = el("div"); w.className = "tw"; w.appendChild(t);
+      out.textContent = ""; out.appendChild(w);
     })
     .catch(fail);
 })();
