@@ -223,7 +223,7 @@ def home():
 <p><strong>No edge</strong>: the preregistered rule did not pass. <strong>No edge claimed</strong>: the repo reports a finding about wallets (who they are, how long a record lasts) and makes no profit claim. <strong>No verdict yet</strong>: the sample is too small to say.</p>
 <p>The few things that did pass describe wallets and do not predict profit. A wallet's trading style identifies it among 100 candidates 53.5% of the time (Trader Fingerprint). Leaders get followed (Leader Graph, p 0.0002), yet copying one a minute late still loses. Lost-charm and one-hit-wonder flags predict later failure better than a random flag (Skill Half-Life).</p>
 
-<h2 id="live">Live from Herd</h2>
+<h2 id="live-herd">Live from Herd</h2>
 </div>
 <div class="col">
 <div class="live" id="live" data-src="{HERD_METER}">
