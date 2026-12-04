@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crowd Crack: Side Quest of Herd</title>
+<meta name="description" content="When the top traders lean one way and funding is stretched, do squeezes follow?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/crowd-crack.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 9 of 9</p>
+<h1>Crowd Crack</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge found in the backtest. The live detector is untested.</p></div>
+
+<h2>Question</h2>
+<p>When the top traders lean one way and funding is stretched, do squeezes follow?</p>
+
+<h2>Method</h2>
+<ol>
+<li>Five signs of a crowded trade, each scaled to -1 to +1: Herd lean (0.25), funding (0.25), 24 hour price run (0.20), open interest (0.15), liquidation distance (0.15). The output is CROWDED LONG, CROWDED SHORT or NEUTRAL with a hint (FADE, STAND ASIDE or NONE).</li>
+<li>Only funding and the 24 hour run have history, so only those two could be backtested. 2026-05-09 11:00 to 2026-12-03 18:00 UTC, first 30 days as warm-up, first 60% in-sample, the rest (from 2026-09-23 21:00 UTC) out-of-sample.</li>
+<li>Rule: fade a crowded move on HYPE and SOL, 10 bps round-trip cost, 98.33% bootstrap intervals adjusted for three horizons, at least 30 trades.</li>
+<li>The state file results/state.json is what Herd can read. The detector writes it from Herd&#x27;s public signals_now.json.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>Verdict on the preregistered rule: no edge found. Fading a crowded move on HYPE and SOL out of sample nets -20.2 bps over 49 trades at 1 hour, +8.0 over 44 at 4 hours and +88.3 over 24 at 24 hours, and every interval crosses zero. The full live detector is untested.</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>1 h</td><td>49 trades, mean net -20.2 bps, win rate 37%, interval -64 to +26, random entry -1.9</td></tr>
+<tr><td>4 h</td><td>44 trades, +8.0 bps, 61%, interval -77 to +84, random entry -7.6</td></tr>
+<tr><td>24 h</td><td>24 trades, +88.3 bps, 71%, interval -129 to +301, random entry -49.7</td></tr>
+<tr><td>Out-of-sample signals at 1 h</td><td>44 crowded-short against 5 crowded-long</td></tr>
+<tr><td>Detector now (2026-12-03 19:15 UTC)</td><td>HYPE NEUTRAL (score -0.19), SOL NEUTRAL (score -0.02)</td></tr>
+</tbody></table></div>
+<p class="cap">At q = 0.95 the means are positive at all three horizons, but on only 28, 24 and 16 trades, below the 30 the rule asks for. The preregistration says other thresholds do not change the verdict.</p>
+</div>
+<div class="col">
+
+<h2>What it cannot show</h2>
+<ul>
+<li>One window: about 208 days of hourly data, about 71 days out of sample, one market regime. Fewer than 100 trades per horizon.</li>
+<li>Funding while holding is ignored in the backtest.</li>
+<li>Three of the five signs (Herd lean, open interest, liquidation distance) have no history in the public API and are untested. The detector logs them forward.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Reads Herd&#x27;s signals file and writes a state file Herd can read. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/crowd-crack">github.com/PrafullJ0shi/crowd-crack</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/crowd-crack/blob/main/README.md">github.com/PrafullJ0shi/crowd-crack/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/crowd-crack/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/crowd-crack/blob/main/PREREGISTRATION.md</a></li>
+</ul>
+<p class="small">This repository has no live page. The README, results folder and figures are on GitHub.</p>
+<nav class="pn" aria-label="Projects"><a href="copy-lag-lab.html">&larr; Copy-Lag Lab</a><a href="index.html">All ten &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sweep Radar: Side Quest of Herd</title>
+<meta name="description" content="When one wallet builds a large order through many small taker fills in a few seconds, do the first slices tell you where price goes next?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/sweep-radar.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 5 of 9</p>
+<h1>Sweep Radar</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge after costs.</p></div>
+
+<h2>Question</h2>
+<p>When one wallet builds a large order through many small taker fills in a few seconds, do the first slices tell you where price goes next?</p>
+
+<h2>Method</h2>
+<ol>
+<li>A chain is consecutive taker fills of one wallet, coin and side with at most 2 s between them. It is a sweep when it reaches 20 fills and $200,000 within 30 s. Detection is at the fill where both are met, so nothing later is used.</li>
+<li>The detector, its parameters and the 24,318-event early list are hashed in results/LOCK.json and were pushed to GitHub before the holdout run (locked 2026-12-03T19:19:21+00:00).</li>
+<li>Controls: (A) random seconds with random direction, same coins; (B) large but unsliced bursts of the same notional, matched by coin and size bin.</li>
+<li>P-values come from 10,000 permutations, Holm-corrected over four horizons. Data: BTC, ETH, SOL and HYPE aggressor fills, 19 Oct to 17 Nov 2026.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>On the holdout (3 to 17 Nov 2026, 32,119 sweeps, 2,735 wallets) price moved +1.36 bp in the sweep&#x27;s direction over 5 minutes before costs. Trading it costs about 13 bp, so the mean after costs is -11.64 bp. No horizon from 1 minute to 1 hour comes out above zero.</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Holdout</td><td>32,119 sweeps, 2,735 wallets</td></tr>
+<tr><td>1 minute, gross / net</td><td>+0.62 / -12.38 bp</td></tr>
+<tr><td>5 minutes, gross / net</td><td>+1.36 / -11.64 bp</td></tr>
+<tr><td>15 minutes, gross / net</td><td>+0.96 / -12.04 bp</td></tr>
+<tr><td>1 hour, gross / net</td><td>+1.85 / -11.15 bp</td></tr>
+<tr><td>Sweeps that start after price already moved their way</td><td>58%</td></tr>
+</tbody></table></div>
+<p class="cap">Sweeps beat random times by a small margin before costs (p under 0.001, Holm), and do about as well as large orders that are not sliced (p 0.237 to 0.611).</p>
+</div>
+<div class="col">
+<figure class="hand"><picture><source media="(prefers-color-scheme: dark)" srcset="hand/cost-dark.png"><img src="hand/cost-light.png" alt="Cost is bigger than the move." loading="lazy"></picture></figure>
+<h2>What it cannot show</h2>
+<ul>
+<li>Costs and slippage are assumptions.</li>
+<li>The p-values assume independent events, which sweeps are not.</li>
+<li>Four coins, 30 days.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Reads the per-fill files Herd collects. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/sweep-radar">github.com/PrafullJ0shi/sweep-radar</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/sweep-radar/blob/main/README.md">github.com/PrafullJ0shi/sweep-radar/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/sweep-radar/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/sweep-radar/blob/main/PREREGISTRATION.md</a></li>
+</ul>
+<p class="small">This repository has no live page. The README, results folder and figures are on GitHub.</p>
+<nav class="pn" aria-label="Projects"><a href="leader-graph.html">&larr; Leader Graph</a><a href="capitulation-clock.html">Capitulation Clock &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

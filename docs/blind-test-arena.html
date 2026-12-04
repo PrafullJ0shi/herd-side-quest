@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blind Test Arena: Side Quest of Herd</title>
+<meta name="description" content="Can a forecast be proven to exist before its outcome, and graded the same way for every forecaster?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/blind-test-arena.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 2 of 9</p>
+<h1>Blind Test Arena</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No verdict yet. No blind cell has 30 independent calls.</p></div>
+
+<h2>Question</h2>
+<p>Can a forecast be proven to exist before its outcome, and graded the same way for every forecaster?</p>
+
+<h2>Method</h2>
+<ol>
+<li>A forecaster writes a call (coin, direction, horizon, entry price, time). The call is hashed with SHA-256 and the hash is pushed to the repo before the outcome exists.</li>
+<li>After the horizon (1, 4 or 24 hours) the full call is revealed and the hash is re-checked. A call that is never revealed is forfeit and counts as a miss at -1 R.</li>
+<li>Entry is the open of the first candle after the call. Exit is the open of the first candle one horizon later. Costs are 13 bps round trip. Funding is ignored.</li>
+<li>A call is blind only if it was locked within 5 minutes of its own timestamp and first reached git within 15 minutes. Everything else is shown as late or historical and never enters a verdict.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>The ledger holds 1,155 calls: 9 blind, 1,146 historical, 0 late. 1,060 are graded and 95 have not reached their horizon. 6 blind calls have reached their horizon, and no blind verdict is possible until a cell has 30 independent calls.</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Calls on the ledger</td><td>1,155 (9 blind, 1,146 historical, 0 late)</td></tr>
+<tr><td>Graded / horizon not reached</td><td>1,060 / 95</td></tr>
+<tr><td>Blind calls that have reached their horizon</td><td>6</td></tr>
+<tr><td>herd:fresh_entry, 1h (historical)</td><td>335 calls, 96 independent, hit rate 47%, mean net -0.05%, permutation p 0.619</td></tr>
+<tr><td>herd:fresh_entry, 4h (historical)</td><td>335 calls, 37 independent, hit rate 50%, mean net +0.03%, permutation p 0.226</td></tr>
+</tbody></table></div>
+<p class="cap">Both historical rows read: not distinguishable from chance. They are Herd&#x27;s older signals, imported after their outcomes existed, to show the grading works. Blind and historical results are never mixed.</p>
+</div>
+<div class="col">
+<figure class="hand"><picture><source media="(prefers-color-scheme: dark)" srcset="hand/losses-dark.png"><img src="hand/losses-light.png" alt="Losses stay on the page." loading="lazy"></picture></figure>
+<h2>What it cannot show</h2>
+<ul>
+<li>The time on a lock line is written by the machine that makes the call. Git history makes a later edit visible, but the GitHub push event for each commit is not checked automatically.</li>
+<li>Calls an hour apart on SOL and HYPE share one market.</li>
+<li>Costs are a flat assumption, not measured fills.</li>
+<li>A first block of 30 independent calls that passes is a lead. A cell passes only if the next 30 pass too.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Takes calls from the Herd meter and the sentiment meter, and has inboxes for Crowd Crack and Copy-Lag Lab. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/blind-test-arena">github.com/PrafullJ0shi/blind-test-arena</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/blind-test-arena/blob/main/README.md">github.com/PrafullJ0shi/blind-test-arena/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/blind-test-arena/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/blind-test-arena/blob/main/PREREGISTRATION.md</a></li>
+<li><span>Live page</span><a href="https://prafullj0shi.github.io/blind-test-arena/">prafullj0shi.github.io/blind-test-arena/</a></li>
+</ul>
+
+<nav class="pn" aria-label="Projects"><a href="perps-sentiment-meter.html">&larr; Perps Sentiment Meter</a><a href="trader-fingerprint.html">Trader Fingerprint &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

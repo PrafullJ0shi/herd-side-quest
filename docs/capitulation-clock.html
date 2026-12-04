@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capitulation Clock: Side Quest of Herd</title>
+<meta name="description" content="When several good wallets close losing positions on one coin within a short window, does price do something different afterwards from random times?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/capitulation-clock.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 6 of 9</p>
+<h1>Capitulation Clock</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge in the main cell. Two other cells pass on paper and are not trusted.</p></div>
+
+<h2>Question</h2>
+<p>When several good wallets close losing positions on one coin within a short window, does price do something different afterwards from random times?</p>
+
+<h2>Method</h2>
+<ol>
+<li>977 followed wallets from Herd&#x27;s list (328 verified, 649 probable). A stop-out fill is a closing fill (not a liquidation, at least $1,000) whose exit is at least 1% beyond entry. The profit-take fill is the mirror.</li>
+<li>An event is at least 3 different wallets and at least $100,000 closed inside a trailing 30 minutes, on the same coin and side. 60 minute cooldown per coin and side. Costs 13 bps round trip.</li>
+<li>The definition and the early list (107 events, 19 Oct to 2 Nov 2026) were hashed and committed on 2026-12-03 19:24:18 UTC. Then the holdout (3 to 17 Nov: 184 events, 30 stop-outs and 154 profit-takes) was evaluated once.</li>
+<li>Each event is compared with random times on the same coin, at the same UTC hour, more than 60 minutes from any event, with trailing one-hour volatility within 25%. 10,000 permutations, Holm-corrected.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>The preregistered main cell shows no edge. After a stop-out wave (both sides pooled, 4 hours later) the holdout mean was +7.9 bps over 22 events, against +15.9 bps for matched random times (95% interval -89 to +99, permutation p = 0.80). After the 13 bps round-trip cost that is -5.1 bps.</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Main cell: both sides, 4h</td><td>+7.9 bps over 22 events vs +15.9 matched random, p 0.796 (Holm 1.000)</td></tr>
+<tr><td>Main cell after 13 bps cost</td><td>-5.1 bps</td></tr>
+<tr><td>Stop, short side, 24h</td><td>9 events on 4 days, +235.1 vs -57.6 bps, p Holm 0.004, day-clustered interval -442 to +323</td></tr>
+<tr><td>Take, short side, 1h</td><td>106 events on 14 days, +21.5 vs -4.9 bps, p Holm 0.004, day-clustered interval -14 to +42</td></tr>
+<tr><td>Cells out of 18 that clear the frozen rule on paper</td><td>2 (neither is called an edge)</td></tr>
+</tbody></table></div>
+<p class="cap">The wallets cut after price has moved against them, which is what a stop-out is. The move into the event is large and the move afterwards is not distinguishable from noise.</p>
+</div>
+<div class="col">
+
+<h2>What it cannot show</h2>
+<ul>
+<li>The two passing cells rest on 4 and 14 distinct days, and their day-clustered intervals cross zero.</li>
+<li>Herd built the wallet list on the full 30 days, so it knows about the holdout. The sensitivity table uses a wallet set built from the early period only.</li>
+<li>A looser sensitivity set shows a downward drift in this holdout, not a reaction to the wallets, and it was not tested on new days.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Uses Herd&#x27;s wallet list and fill files. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/capitulation-clock">github.com/PrafullJ0shi/capitulation-clock</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/capitulation-clock/blob/main/README.md">github.com/PrafullJ0shi/capitulation-clock/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/capitulation-clock/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/capitulation-clock/blob/main/PREREGISTRATION.md</a></li>
+</ul>
+<p class="small">This repository has no live page. The README, results folder and figures are on GitHub.</p>
+<nav class="pn" aria-label="Projects"><a href="sweep-radar.html">&larr; Sweep Radar</a><a href="skill-half-life.html">Skill Half-Life &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

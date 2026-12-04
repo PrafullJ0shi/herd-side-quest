@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leader Graph: Side Quest of Herd</title>
+<meta name="description" content="Which wallets tend to enter a coin first, which ones follow, and does following a leader pay?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/leader-graph.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 4 of 9</p>
+<h1>Leader Graph</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge. Leaders get followed (1 of 2 primary tests passed); following them does not pay.</p></div>
+
+<h2>Question</h2>
+<p>Which wallets tend to enter a coin first, which ones follow, and does following a leader pay?</p>
+
+<h2>Method</h2>
+<ol>
+<li>For every pair of wallets on the same coin, count how often B enters the same way within five minutes after A, and how long that takes. Build a directed graph from that.</li>
+<li>Wallets that enter together within seconds, again and again, are merged into one twin cluster (15 clusters hold 144 wallets) and never count as each other&#x27;s followers.</li>
+<li>Leaders were picked and locked using only fills from 19 to 31 Oct of 2,870 active wallets, then tested on 2 to 17 Nov against 20 matched controls per leader, 5,000 permutations. The list is locked by a SHA-256 in LOCK.sha256.</li>
+<li>Every statistic is also computed inside groups of equal prior price move, so a shared reaction to price is not counted as following.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>Primary test 1 passed and primary test 2 did not. A leader&#x27;s entry is followed by 4.0 more distinct wallets than a control&#x27;s entry (p 0.0002), and 79 of 81 tested leaders are positive on their own. But copying a leader one minute late and holding 15 minutes nets -16.2 bps against -15.2 bps for a control (p 0.81).</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Leaders found / tested</td><td>100 / 81 (20 or more entries in the test window)</td></tr>
+<tr><td>Primary 1: wallets entering after minus before</td><td>+4.0 vs +0.0, difference +4.0 (+2.6 to +5.6), p 0.0002</td></tr>
+<tr><td>Primary 2: price 15 min after a copy, net of 15 bps</td><td>-16.2 vs -15.2 bps, difference -1.0 (-5.6 to +6.1), p 0.8130</td></tr>
+<tr><td>Price 60 min, net</td><td>-22.6 vs -15.9 bps, p 0.9702</td></tr>
+<tr><td>Early-window edges, excess hit rate in test window</td><td>0.203 vs 0.014 for placebo pairs, p 0.0002 (4,430 edges)</td></tr>
+<tr><td>Universe of 2,870 wallets</td><td>100 leaders, 1,935 followers, 532 linked, 303 with no edges</td></tr>
+</tbody></table></div>
+<p class="cap">The 5 minute row (price, net: -12.2 vs -14.4 bps, p 0.0258) is a secondary test and is not corrected for multiple tests.</p>
+</div>
+<div class="col">
+<figure class="hand"><picture><source media="(prefers-color-scheme: dark)" srcset="hand/followed-dark.png"><img src="hand/followed-light.png" alt="Followed, still not profitable." loading="lazy"></picture></figure>
+<h2>What it cannot show</h2>
+<ul>
+<li>Price is coarse: a one-minute mean fill price, entered one minute after the event, with no funding and no market impact.</li>
+<li>A leader may be a market maker or a faster bot. The test cannot separate these.</li>
+<li>The universe is wallets with 100 to 20,000 entries in 13 days, mostly automated. 13 days to pick and 16 days to test, one market regime.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Writes leader and count weights for Herd. Herd does not use them. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/leader-graph">github.com/PrafullJ0shi/leader-graph</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/leader-graph/blob/main/README.md">github.com/PrafullJ0shi/leader-graph/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/leader-graph/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/leader-graph/blob/main/PREREGISTRATION.md</a></li>
+<li><span>Live page</span><a href="https://prafullj0shi.github.io/leader-graph/">prafullj0shi.github.io/leader-graph/</a></li>
+</ul>
+
+<nav class="pn" aria-label="Projects"><a href="trader-fingerprint.html">&larr; Trader Fingerprint</a><a href="sweep-radar.html">Sweep Radar &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

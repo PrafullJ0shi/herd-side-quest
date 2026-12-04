@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herd of Top Traders: Side Quest of Herd</title>
+<meta name="description" content="Which Hyperliquid wallets are real traders, what do they hold in HYPE and SOL right now, and does copying them pay?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/herd-of-top-traders.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">The base</p>
+<h1>Herd of Top Traders</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge. None of 15 completed tests has shown an edge.</p></div>
+
+<h2>Question</h2>
+<p>Which Hyperliquid wallets are real traders, what do they hold in HYPE and SOL right now, and does copying them pay?</p>
+
+<h2>Method</h2>
+<ol>
+<li>Collect every address seen in the leaderboard, the live trade feed, vaults, the block explorer, public posts that pair a handle with an address, and public Hugging Face datasets of fills and account values.</li>
+<li>Screen cheap checks first (account of at least $2,000, month profit), then fill by fill. The screen drops wash trading, market makers, hedgers, scheduled bots, one-off wins and wallets that are not profitable after fees.</li>
+<li>Tier the survivors: verified (every strict check) and probable (a scored model of the same checks). Account size never adds weight.</li>
+<li>Read the HYPE and SOL positions of tracked wallets every 10 to 15 minutes. Every idea gets a written pass rule before it sees test data: positive after fees, slippage and funding, enough trades, and better than random entries (reality check, p below 0.05).</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>Of 1,871,953 addresses collected, 1,906 passed the screen as real traders (806 strict, 1,100 probable), 0.10% of all addresses. Of the 1,097 with 30-day fill data, 92.0% were in profit after fees. Copying them has not worked: none of the 15 completed tests has shown an edge, and the latest copy test has a permutation p of 0.9441.</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Addresses collected</td><td>1,871,953</td></tr>
+<tr><td>Real traders (strict + probable)</td><td>1,906 (806 strict, 1,100 probable)</td></tr>
+<tr><td>Real traders with 30-day fill data in profit after fees</td><td>92.0% of 1,097 (median +$3,288)</td></tr>
+<tr><td>Every wallet with a perp fill, same window</td><td>24.54% profitable after fees (257,982 with at least 1 fill)</td></tr>
+<tr><td>Completed tests that showed an edge</td><td>0 of 15</td></tr>
+<tr><td>Latest copy test</td><td>permutation p 0.9441, passed: no</td></tr>
+<tr><td>Meter backtest (7 inputs with history, costs included)</td><td>264 trades, hit rate 40%, -0.022R per trade, does not pass</td></tr>
+</tbody></table></div>
+<p class="cap">Read from the README, whose figures are rebuilt on every publish: updated 04 Dec, 00:08 IST. The meter is BUY at +30 or more, SELL at -30 or less, NEUTRAL between.</p>
+</div>
+<div class="col">
+
+<h2>What it cannot show</h2>
+<ul>
+<li>The lean describes what these wallets hold. It is not a forecast.</li>
+<li>The screen shows who has been good, not who will be good next month.</li>
+<li>Edge v6 is a forward test with no result yet. First read 15 Jan 2027, final read 31 Mar 2027.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Everything else reads its wallet lists, fill files or meter. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/herd-of-top-traders">github.com/PrafullJ0shi/herd-of-top-traders</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/herd-of-top-traders/blob/main/README.md">github.com/PrafullJ0shi/herd-of-top-traders/blob/main/README.md</a></li>
+<li><span>Live page</span><a href="https://prafullj0shi.github.io/herd-of-top-traders/">prafullj0shi.github.io/herd-of-top-traders/</a></li>
+<li><span>Intro video</span><a href="https://youtu.be/7sDw-0JPlyU">youtu.be/7sDw-0JPlyU</a></li>
+</ul>
+
+<nav class="pn" aria-label="Projects"><a href="index.html">&larr; All ten</a><a href="perps-sentiment-meter.html">Perps Sentiment Meter &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

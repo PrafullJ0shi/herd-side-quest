@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Side Quest of Herd: ten perps research repositories</title>
+<meta name="description" content="Ten preregistered tests of whether Hyperliquid&#x27;s top traders can be copied, with the real numbers and the honest verdicts. Research, not advice.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Personal research project · Hyperliquid perpetuals</p>
+<h1>Side Quest of Herd</h1>
+<p class="lede">Herd of Top Traders finds the few real traders among 1,871,953 Hyperliquid addresses. This side quest adds 9 projects that each ask one narrow question about those traders or their wallets, and this site puts all ten in one place with the numbers each README gives.</p>
+<p>Every project writes its test down before the results exist. Where a list or a rule is chosen on early data, it is hashed with SHA-256 and pushed to GitHub before the test window is read. The answers are mostly no: 7 say no edge, 2 claim no edge and describe wallets instead, and 1 has no verdict yet.</p>
+<figure class="hand"><picture><source media="(prefers-color-scheme: dark)" srcset="hand/negatives-dark.png"><img src="hand/negatives-light.png" alt="Mostly honest negatives." loading="lazy"></picture></figure>
+<h2 id="rules">Rules every project keeps</h2>
+<ul>
+<li><strong>Written first.</strong> A <code>PREREGISTRATION.md</code> (or a preregistration file in the Herd docs) states the question, the pass rule and the costs before any result is read.</li>
+<li><strong>Public data only.</strong> No keys, no wallet connection, no orders, ever.</li>
+<li><strong>Wallets by short address.</strong> First 6 and last 4 characters.</li>
+<li><strong>Negative results stay.</strong> A failed test is written up in the same words and the same place as a passed one.</li>
+<li><strong>Not advice.</strong> No project here claims a profit.</li>
+</ul>
+<h3>What a verdict means</h3>
+<p><strong>No edge</strong>: the preregistered rule did not pass. <strong>No edge claimed</strong>: the repo reports a finding about wallets (who they are, how long a record lasts) and makes no profit claim. <strong>No verdict yet</strong>: the sample is too small to say.</p>
+<p>The few things that did pass describe wallets and do not predict profit. A wallet's trading style identifies it among 100 candidates 53.5% of the time (Trader Fingerprint). Leaders get followed (Leader Graph, p 0.0002), yet copying one a minute late still loses. Lost-charm and one-hit-wonder flags predict later failure better than a random flag (Skill Half-Life).</p>
+
+<h2 id="live">Live from Herd</h2>
+</div>
+<div class="col">
+<div class="live" id="live" data-src="https://prafullj0shi.github.io/herd-of-top-traders/data/meter.json">
+<span class="label">Herd meter, read in your browser from the Herd site</span>
+<div id="live-out"><p class="small">This strip needs JavaScript to read the Herd site's public data file. Without it, open the <a href="https://prafullj0shi.github.io/herd-of-top-traders/">Herd live page</a>.</p></div>
+</div>
+<p class="cap">Source: <a href="https://prafullj0shi.github.io/herd-of-top-traders/data/meter.json">data/meter.json</a> on the Herd site. Paper and untested, not advice. If the file cannot be fetched this strip says so; it never shows a stored reading.</p>
+</div>
+
+<div class="wide">
+<h2 id="table">The ten projects</h2>
+<div class="tw"><table class="stack">
+<caption>One row per repository. Each headline is copied from the repository's README (read 4 Dec 2026).</caption>
+<thead><tr><th>No.</th><th>Project</th><th>Question</th><th>Headline result</th><th>Verdict</th><th>Links</th></tr></thead>
+<tbody>
+<tr><td class="n" data-l="No.">1</td><td data-l="Project"><strong><a href="herd-of-top-traders.html">Herd of Top Traders</a></strong></td><td data-l="Question">Which wallets are real traders, what do they hold, and does copying them pay?</td><td data-l="Headline result">1,906 real traders of 1,871,953 addresses; 0 of 15 tests showed an edge</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="herd-of-top-traders.html">Page</a> · <a href="https://github.com/PrafullJ0shi/herd-of-top-traders">Repo</a> · <a href="https://prafullj0shi.github.io/herd-of-top-traders/">Live</a></td></tr>
+<tr><td class="n" data-l="No.">2</td><td data-l="Project"><strong><a href="perps-sentiment-meter.html">Perps Sentiment Meter</a></strong></td><td data-l="Question">Does a mood needle for SOL and HYPE say anything about the next return?</td><td data-l="Headline result">0 of 18 combinations passed; no link found at 1h, 4h or 24h</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="perps-sentiment-meter.html">Page</a> · <a href="https://github.com/PrafullJ0shi/perps-sentiment-meter">Repo</a> · <a href="https://prafullj0shi.github.io/perps-sentiment-meter/">Live</a></td></tr>
+<tr><td class="n" data-l="No.">3</td><td data-l="Project"><strong><a href="blind-test-arena.html">Blind Test Arena</a></strong></td><td data-l="Question">Can a forecast be proven to exist before its outcome, and graded the same way for all?</td><td data-l="Headline result">1,155 calls, 9 blind; no cell has 30 independent blind calls</td><td data-l="Verdict" class="vd soft">No verdict yet</td><td data-l="Links"><a href="blind-test-arena.html">Page</a> · <a href="https://github.com/PrafullJ0shi/blind-test-arena">Repo</a> · <a href="https://prafullj0shi.github.io/blind-test-arena/">Live</a></td></tr>
+<tr><td class="n" data-l="No.">4</td><td data-l="Project"><strong><a href="trader-fingerprint.html">Trader Fingerprint</a></strong></td><td data-l="Question">Is a wallet&#x27;s way of trading stable enough to pick it out of a crowd?</td><td data-l="Headline result">53.5% top-1 among 100 wallets (chance 1%); volume and size alone 23.3%</td><td data-l="Verdict" class="vd">No edge claimed</td><td data-l="Links"><a href="trader-fingerprint.html">Page</a> · <a href="https://github.com/PrafullJ0shi/trader-fingerprint">Repo</a></td></tr>
+<tr><td class="n" data-l="No.">5</td><td data-l="Project"><strong><a href="leader-graph.html">Leader Graph</a></strong></td><td data-l="Question">Which wallets enter first and which follow, and does following pay?</td><td data-l="Headline result">Leaders are followed (p 0.0002); copying one a minute late nets -16.2 bps</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="leader-graph.html">Page</a> · <a href="https://github.com/PrafullJ0shi/leader-graph">Repo</a> · <a href="https://prafullj0shi.github.io/leader-graph/">Live</a></td></tr>
+<tr><td class="n" data-l="No.">6</td><td data-l="Project"><strong><a href="sweep-radar.html">Sweep Radar</a></strong></td><td data-l="Question">When one wallet slices a large order, does price keep going?</td><td data-l="Headline result">+1.36 bp gross at 5 minutes; -11.64 bp after about 13 bp of costs</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="sweep-radar.html">Page</a> · <a href="https://github.com/PrafullJ0shi/sweep-radar">Repo</a></td></tr>
+<tr><td class="n" data-l="No.">7</td><td data-l="Project"><strong><a href="capitulation-clock.html">Capitulation Clock</a></strong></td><td data-l="Question">When several good wallets stop out together, what does price do next?</td><td data-l="Headline result">Main cell +7.9 bps over 22 events vs +15.9 random; p 0.80</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="capitulation-clock.html">Page</a> · <a href="https://github.com/PrafullJ0shi/capitulation-clock">Repo</a></td></tr>
+<tr><td class="n" data-l="No.">8</td><td data-l="Project"><strong><a href="skill-half-life.html">Skill Half-Life</a></strong></td><td data-l="Question">How long does a good record last, and can fading wallets be flagged?</td><td data-l="Headline result">Half-life 18 days; early rank vs later PnL Spearman 0.027</td><td data-l="Verdict" class="vd">No edge claimed</td><td data-l="Links"><a href="skill-half-life.html">Page</a> · <a href="https://github.com/PrafullJ0shi/skill-half-life">Repo</a> · <a href="https://prafullj0shi.github.io/skill-half-life/">Live</a></td></tr>
+<tr><td class="n" data-l="No.">9</td><td data-l="Project"><strong><a href="copy-lag-lab.html">Copy-Lag Lab</a></strong></td><td data-l="Question">How much of a wallet&#x27;s edge is left if you copy it late?</td><td data-l="Headline result">Net -18.4 bps at 0 s to -10.5 bps at 15 min; no copyable group</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="copy-lag-lab.html">Page</a> · <a href="https://github.com/PrafullJ0shi/copy-lag-lab">Repo</a></td></tr>
+<tr><td class="n" data-l="No.">10</td><td data-l="Project"><strong><a href="crowd-crack.html">Crowd Crack</a></strong></td><td data-l="Question">When top traders lean one way and funding is stretched, do squeezes follow?</td><td data-l="Headline result">Fading crowded moves: -20.2 / +8.0 / +88.3 bps at 1h / 4h / 24h; all intervals cross zero</td><td data-l="Verdict" class="vd">No edge</td><td data-l="Links"><a href="crowd-crack.html">Page</a> · <a href="https://github.com/PrafullJ0shi/crowd-crack">Repo</a></td></tr>
+</tbody></table></div>
+</div>
+
+<div class="wide">
+<h2 id="connect">How they connect into Herd</h2>
+<figure class="fig">
+<div class="dgw">
+<svg class="dg" viewBox="0 64 960 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="herd-connections-title herd-connections-desc">
+<title id="herd-connections-title">How the ten repositories connect into Herd</title>
+<desc id="herd-connections-desc">Leader Graph, Copy-Lag Lab and Skill Half-Life offer weight files to Herd of Top Traders; Herd feeds Crowd Crack, three fill studies and the Perps Sentiment Meter; Herd and the sentiment meter send calls to Blind Test Arena.</desc>
+<defs><marker id="dg-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon class="mk" points="0 0, 8 3, 0 6"/></marker></defs>
+<rect x="0" y="64" width="960" height="520" fill="none"/>
+<line class="ln opt" x1="240" y1="144" x2="360" y2="144" marker-end="url(#dg-arrow)"/>
+<line class="ln opt" x1="240" y1="240" x2="360" y2="240" marker-end="url(#dg-arrow)"/>
+<line class="ln opt" x1="240" y1="336" x2="360" y2="336" marker-end="url(#dg-arrow)"/>
+<line class="ln" x1="600" y1="144" x2="704" y2="144" marker-end="url(#dg-arrow)"/>
+<line class="ln" x1="600" y1="240" x2="704" y2="240" marker-end="url(#dg-arrow)"/>
+<line class="ln" x1="600" y1="336" x2="704" y2="336" marker-end="url(#dg-arrow)"/>
+<line class="ln" x1="480" y1="384" x2="480" y2="440" marker-end="url(#dg-arrow)"/>
+<path class="ln" d="M812,372 V468 Q812,476 804,476 H600" marker-end="url(#dg-arrow)"/>
+<rect class="mask" x="266" y="120" width="68" height="14" rx="2"/>
+<text class="al" x="300" y="131" text-anchor="middle">WEIGHTS</text>
+<rect class="mask" x="626" y="120" width="52" height="14" rx="2"/>
+<text class="al" x="652" y="131" text-anchor="middle">LEAN</text>
+<rect class="mask" x="266" y="216" width="68" height="14" rx="2"/>
+<text class="al" x="300" y="227" text-anchor="middle">WEIGHTS</text>
+<rect class="mask" x="626" y="216" width="52" height="14" rx="2"/>
+<text class="al" x="652" y="227" text-anchor="middle">FILLS</text>
+<rect class="mask" x="266" y="312" width="68" height="14" rx="2"/>
+<text class="al" x="300" y="323" text-anchor="middle">WEIGHTS</text>
+<rect class="mask" x="626" y="312" width="52" height="14" rx="2"/>
+<text class="al" x="652" y="323" text-anchor="middle">METER</text>
+<rect class="mask" x="488" y="404" width="88" height="14" rx="2"/>
+<text class="al" x="532" y="415" text-anchor="middle">HERD CALLS</text>
+<rect class="mask" x="660" y="452" width="88" height="14" rx="2"/>
+<text class="al" x="704" y="463" text-anchor="middle">MOOD CALLS</text>
+<rect class="mask" x="40" y="108" width="200" height="72" rx="6"/>
+<rect class="box" x="40" y="108" width="200" height="72" rx="6"/>
+<text class="nm" x="140" y="132" text-anchor="middle">Leader Graph</text>
+<text class="sb" x="140" y="150" text-anchor="middle">who enters first,</text>
+<text class="sb" x="140" y="166" text-anchor="middle">who follows</text>
+<rect class="mask" x="40" y="204" width="200" height="72" rx="6"/>
+<rect class="box" x="40" y="204" width="200" height="72" rx="6"/>
+<text class="nm" x="140" y="228" text-anchor="middle">Copy-Lag Lab</text>
+<text class="sb" x="140" y="246" text-anchor="middle">edge left after</text>
+<text class="sb" x="140" y="262" text-anchor="middle">a delay</text>
+<rect class="mask" x="40" y="300" width="200" height="72" rx="6"/>
+<rect class="box" x="40" y="300" width="200" height="72" rx="6"/>
+<text class="nm" x="140" y="324" text-anchor="middle">Skill Half-Life</text>
+<text class="sb" x="140" y="342" text-anchor="middle">how long a good</text>
+<text class="sb" x="140" y="358" text-anchor="middle">record lasts</text>
+<rect class="mask" x="360" y="96" width="240" height="288" rx="6"/>
+<rect class="focal" x="360" y="96" width="240" height="288" rx="6"/>
+<text class="nm" x="480" y="220" text-anchor="middle">Herd of Top Traders</text>
+<text class="sb" x="480" y="238" text-anchor="middle">1,906 real traders</text>
+<text class="sb" x="480" y="254" text-anchor="middle">of 1,871,953 addresses</text>
+<text class="sb" x="480" y="270" text-anchor="middle">meter and live feed</text>
+<rect class="mask" x="704" y="108" width="216" height="72" rx="6"/>
+<rect class="box" x="704" y="108" width="216" height="72" rx="6"/>
+<text class="nm" x="812" y="132" text-anchor="middle">Crowd Crack</text>
+<text class="sb" x="812" y="150" text-anchor="middle">crowded-trade state</text>
+<text class="sb" x="812" y="166" text-anchor="middle">file Herd can read</text>
+<rect class="mask" x="704" y="204" width="216" height="72" rx="6"/>
+<rect class="box" x="704" y="204" width="216" height="72" rx="6"/>
+<text class="nm" x="812" y="228" text-anchor="middle">Three fill studies</text>
+<text class="sb" x="812" y="246" text-anchor="middle">Trader Fingerprint, Sweep Radar,</text>
+<text class="sb" x="812" y="262" text-anchor="middle">Capitulation Clock</text>
+<rect class="mask" x="704" y="300" width="216" height="72" rx="6"/>
+<rect class="box" x="704" y="300" width="216" height="72" rx="6"/>
+<text class="nm" x="812" y="332" text-anchor="middle">Perps Sentiment Meter</text>
+<text class="sb" x="812" y="350" text-anchor="middle">needle from -100 to +100</text>
+<rect class="mask" x="360" y="440" width="240" height="72" rx="6"/>
+<rect class="focal" x="360" y="440" width="240" height="72" rx="6"/>
+<text class="nm" x="480" y="464" text-anchor="middle">Blind Test Arena</text>
+<text class="sb" x="480" y="482" text-anchor="middle">hash-locked calls,</text>
+<text class="sb" x="480" y="498" text-anchor="middle">graded after costs</text>
+<line class="ln" x1="40" y1="560" x2="80" y2="560" marker-end="url(#dg-arrow)"/>
+<text class="sb" x="92" y="564">reads or feeds</text>
+<line class="ln opt" x1="248" y1="560" x2="288" y2="560" marker-end="url(#dg-arrow)"/>
+<text class="sb" x="300" y="564">file offered to Herd, not adopted</text>
+<rect class="focal" x="560" y="552" width="16" height="16" rx="2"/>
+<text class="sb" x="588" y="564">base and proof layer</text>
+</svg>
+</div>
+<figcaption class="cap">Figure 1. Arrows point from the repo that produces a file to the repo that reads it. Leader Graph, Copy-Lag Lab and Skill Half-Life each write a weight file for Herd, shown dashed because Herd does not use any of them yet. Crowd Crack, the three fill studies and the sentiment meter read what Herd collects. Blind Test Arena grades calls from the Herd meter and the sentiment meter, and has inboxes for Crowd Crack and Copy-Lag Lab. The same facts in words are below; the diagram scrolls sideways on a phone.</figcaption>
+</figure>
+<dl class="words">
+<dt>Herd of Top Traders</dt><dd>Everything else reads its wallet lists, fill files or meter.</dd>
+<dt>Perps Sentiment Meter</dt><dd>Reads the Herd meter as its largest input (weight 0.30).</dd>
+<dt>Blind Test Arena</dt><dd>Takes calls from the Herd meter and the sentiment meter, and has inboxes for Crowd Crack and Copy-Lag Lab.</dd>
+<dt>Trader Fingerprint</dt><dd>Reads the same public fill feed Herd collects.</dd>
+<dt>Leader Graph</dt><dd>Writes leader and count weights for Herd. Herd does not use them.</dd>
+<dt>Sweep Radar</dt><dd>Reads the per-fill files Herd collects.</dd>
+<dt>Capitulation Clock</dt><dd>Uses Herd&#x27;s wallet list and fill files.</dd>
+<dt>Skill Half-Life</dt><dd>Writes trust weights for Herd (lost charm 0.25, one-hit wonder 0). Herd is not changed by them.</dd>
+<dt>Copy-Lag Lab</dt><dd>Writes a weight file Herd can use, and has an inbox in the Arena.</dd>
+<dt>Crowd Crack</dt><dd>Reads Herd&#x27;s signals file and writes a state file Herd can read.</dd>
+</dl>
+<p class="cap"><a href="figures/connections.html">Open the diagram on its own page</a></p>
+</div>
+
+<div class="col">
+<h2 id="limits">What none of it shows</h2>
+<ul>
+<li>Most tests use one 30-day window of public fills (19 Oct to 17 Nov 2026) and one market regime.</li>
+<li>Costs are assumptions of 10 to 15 bps for a round trip, not measured fills. Funding, depth and real latency are mostly ignored.</li>
+<li>Nothing was traded with money. There is no forward verdict yet: Blind Test Arena needs 30 independent blind calls in a cell, and Herd's edge v6 is a forward test with its first read on 15 Jan 2027.</li>
+<li>Some locks are retrospective: the data already existed, so the lock proves the order of work inside a repo, not a live test.</li>
+</ul>
+<figure class="hand"><picture><source media="(prefers-color-scheme: dark)" srcset="hand/first-dark.png"><img src="hand/first-light.png" alt="Written down first." loading="lazy"></picture></figure>
+<p class="small">Each project page repeats its own limits.</p>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+<script src="live.js" defer></script>
+</body>
+</html>

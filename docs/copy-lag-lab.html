@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copy-Lag Lab: Side Quest of Herd</title>
+<meta name="description" content="How much of a verified wallet&#x27;s trade return is left if you copy its entries and exits after a delay of 10 seconds, 1 minute, 5 minutes or 15 minutes?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/copy-lag-lab.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 8 of 9</p>
+<h1>Copy-Lag Lab</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge. No copyable group was found.</p></div>
+
+<h2>Question</h2>
+<p>How much of a verified wallet&#x27;s trade return is left if you copy its entries and exits after a delay of 10 seconds, 1 minute, 5 minutes or 15 minutes?</p>
+
+<h2>Method</h2>
+<ol>
+<li>Group each wallet&#x27;s fills into round trips per coin, from flat to flat. The copier enters d seconds after the wallet&#x27;s first entry fill and exits d seconds after its last exit fill, priced from 1-minute candles.</li>
+<li>Cost is 4.5 bps taker fee and 3 bps slippage per side, 15 bps for the round trip, taken off every trip at every delay, including 0 s.</li>
+<li>The first half of the window ranks wallets and the second half tests the ranking. A group counts as copyable only if the lower end of its second-half interval is above 0.</li>
+<li>Rules were written in PREREGISTRATION.md before any data was downloaded. Sample: 600 verified Herd wallets, a fixed random draw from 1,906.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>No copyable group was found. After a 15 bps round-trip cost every delay loses money on average (net -18.4 bps at 0 s to -10.5 bps at 15 min), gross return is statistically indistinguishable from zero at every delay, and a wallet&#x27;s rank in the first half did not carry into the second (Spearman -0.11).</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Window</td><td>30 Nov 09:25 to 3 Dec 19:02 UTC (about 3.4 days)</td></tr>
+<tr><td>Wallets with fills / with trips / 5 or more trips</td><td>534 / 331 / 174</td></tr>
+<tr><td>Trips closed and priced</td><td>6,605 / 6,584 (median hold 8.6 minutes)</td></tr>
+<tr><td>1 min delay, gross / net</td><td>2.1 (-4.0 to 10.7) / -12.9 (-19.0 to -4.3) bps</td></tr>
+<tr><td>15 min delay, gross / net</td><td>4.5 (-1.5 to 13.4) / -10.5 (-16.5 to -1.6) bps</td></tr>
+<tr><td>Weighted wallets, second half, net at 60 s</td><td>-28.4 bps (-52.9 to 5.2), 444 trips, 21 wallets</td></tr>
+<tr><td>Rank carry-over, 69 wallets</td><td>Spearman -0.11</td></tr>
+</tbody></table></div>
+<p class="cap">Delay is not what hurts here, cost is. The 10 s column is approximate.</p>
+</div>
+<div class="col">
+<figure class="hand"><picture><source media="(prefers-color-scheme: dark)" srcset="hand/cost-dark.png"><img src="hand/cost-light.png" alt="Cost is bigger than the move." loading="lazy"></picture></figure>
+<h2>What it cannot show</h2>
+<ul>
+<li>About 3.4 days, set by the API&#x27;s 5,000-candle limit. Wallets that hold longer than that are not in the sample.</li>
+<li>Prices between a candle&#x27;s open and close are a straight-line guess.</li>
+<li>Not tested: funding, scaling in and out, order book depth, real latency, any trade with real money. One run, one window.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Writes a weight file Herd can use, and has an inbox in the Arena. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/copy-lag-lab">github.com/PrafullJ0shi/copy-lag-lab</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/copy-lag-lab/blob/main/README.md">github.com/PrafullJ0shi/copy-lag-lab/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/copy-lag-lab/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/copy-lag-lab/blob/main/PREREGISTRATION.md</a></li>
+</ul>
+<p class="small">This repository has no live page. The README, results folder and figures are on GitHub.</p>
+<nav class="pn" aria-label="Projects"><a href="skill-half-life.html">&larr; Skill Half-Life</a><a href="crowd-crack.html">Crowd Crack &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>

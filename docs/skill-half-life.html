@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skill Half-Life: Side Quest of Herd</title>
+<meta name="description" content="How long does a Hyperliquid wallet&#x27;s good record last before it fades toward average, and can the wallets Herd should trust less be flagged?">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://prafullj0shi.github.io/herd-side-quest/skill-half-life.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/SourceSerif4-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wide">
+<a class="brand" href="index.html">Side Quest of Herd</a>
+<a href="index.html#table">All ten</a>
+<a href="index.html#connect">How they connect</a>
+<a href="https://github.com/PrafullJ0shi/herd-side-quest">GitHub</a>
+</div></header>
+<main id="main">
+
+<div class="col">
+<p class="eyebrow">Add-on 7 of 9</p>
+<h1>Skill Half-Life</h1>
+<div class="verdict"><span class="label">Verdict</span><p>No edge claimed. A faint signal, with no profit claim. The early-warning flag fails.</p></div>
+
+<h2>Question</h2>
+<p>How long does a Hyperliquid wallet&#x27;s good record last before it fades toward average, and can the wallets Herd should trust less be flagged?</p>
+
+<h2>Method</h2>
+<ol>
+<li>Population: 50,171 wallets with at least 20 closing fills over 19 Oct to 7 Nov 2026 and no bot signature. 30 days of public fills are cut into three 10-day windows (W1, W2, W3).</li>
+<li>The lock step sees only W1 and W2. It writes a skill ranking, a category for every wallet and early-warning flags, hashes each file with SHA-256, and commits them (1f688b5) before the scorer runs. The scorer stops if a file changed.</li>
+<li>Lost charm: at least $250 net and 20 bps edge in W1 with 20 or more closing fills, then net-losing in W2. One-hit wonder: removing the best closing order, the best two, or the best UTC day leaves net at or below zero.</li>
+<li>Five tests on W3 (8 to 17 Nov), each against a random-flag band.</li>
+</ol>
+
+<h2>Headline result</h2>
+<p>Rank persistence has a half-life of 18 days on net PnL (16 on edge) and is about zero at 25 days. Early rank barely predicts later profit (Spearman 0.027). The lost-charm and one-hit-wonder flags do predict later failure better than a random flag, but the early-warning idea failed.</p>
+</div>
+<div class="col">
+<div class="tw"><table class="kv">
+<caption>Numbers copied from the repository README (read 4 Dec 2026).</caption>
+<thead><tr><th>Measure</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Half-life of rank persistence</td><td>18 days on net PnL, 16 days on edge</td></tr>
+<tr><td>Early rank vs later net PnL</td><td>Spearman 0.027 (n = 23,655); on edge -0.001</td></tr>
+<tr><td>Good in W1</td><td>3,146 wallets</td></tr>
+<tr><td>Lost charm, locked / full census</td><td>953 / 1,407 of 2,083 still trading in W3 (67.5%)</td></tr>
+<tr><td>Lost-charm flag, net-losing in W3</td><td>76.8% vs random band 64.6% to 70.4%</td></tr>
+<tr><td>One-hit wonders, locked / flag result</td><td>3,009 of 6,408 eligible; 69.0% at or below zero vs band 61.2% to 64.6%</td></tr>
+<tr><td>Early-warning flag (fails)</td><td>60.2% vs band 56.8% to 65.4%</td></tr>
+<tr><td>Top skill decile in profit in W3</td><td>42.7% vs 27.8% of all</td></tr>
+</tbody></table></div>
+<p class="cap">72.2% of all active wallets are net-negative in W3, so a large part of lost charm is the usual state of an after-fees trader.</p>
+</div>
+<div class="col">
+
+<h2>What it cannot show</h2>
+<ul>
+<li>The lock is retrospective: the W3 fill files already existed. It proves the order inside the repo, not a live forward test.</li>
+<li>Five tests were run with no multiple-test correction, all from one 30-day period.</li>
+<li>47.6% of the population stopped trading in W3 and cannot be scored.</li>
+</ul>
+
+<h2>Where it connects</h2>
+<p>Writes trust weights for Herd (lost charm 0.25, one-hit wonder 0). Herd is not changed by them. See the <a href="index.html#connect">diagram on the home page</a>.</p>
+
+<h2>Links</h2>
+<ul class="links">
+<li><span>Repository</span><a href="https://github.com/PrafullJ0shi/skill-half-life">github.com/PrafullJ0shi/skill-half-life</a></li>
+<li><span>README</span><a href="https://github.com/PrafullJ0shi/skill-half-life/blob/main/README.md">github.com/PrafullJ0shi/skill-half-life/blob/main/README.md</a></li>
+<li><span>Preregistration</span><a href="https://github.com/PrafullJ0shi/skill-half-life/blob/main/PREREGISTRATION.md">github.com/PrafullJ0shi/skill-half-life/blob/main/PREREGISTRATION.md</a></li>
+<li><span>Live page</span><a href="https://prafullj0shi.github.io/skill-half-life/">prafullj0shi.github.io/skill-half-life/</a></li>
+</ul>
+
+<nav class="pn" aria-label="Projects"><a href="capitulation-clock.html">&larr; Capitulation Clock</a><a href="copy-lag-lab.html">Copy-Lag Lab &rarr;</a></nav>
+</div>
+</main>
+<footer><div class="wide">
+<div>
+<p><strong>Research, not advice.</strong> Nothing on this site is a recommendation to buy or sell anything. It reads public data only and places no orders.</p>
+<p>Ten repositories by <a href="https://github.com/PrafullJ0shi">Prafull Joshi</a>. MIT licence. Handwriting is rendered with <a href="https://github.com/PrafullJ0shi/ductus">Ductus</a>, not typed.</p>
+</div>
+<div>
+<p><a href="https://github.com/PrafullJ0shi/herd-side-quest">Source of this site on GitHub</a></p>
+<p><a href="https://github.com/PrafullJ0shi">All repositories</a></p>
+<p>Figures read from each README on 4 Dec 2026.</p>
+</div>
+</div></footer>
+</body>
+</html>
